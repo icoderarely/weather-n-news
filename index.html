@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Weather & News Dashboard</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Weather & News Dashboard</h1>
+            <div class="theme-toggle">
+                <span>🌞</span>
+                <div class="toggle-switch" id="themeSwitch">
+                    <div class="toggle-knob"></div>
+                </div>
+                <span>🌙</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- WEATHER SECTION -->
+            <section>
+                <div class="search-bar">
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Enter city name..."
+                    />
+                    <button id="searchBtn">Search</button>
+                </div>
+                <div class="card" id="weatherCard">
+                    <h2>Weather Info</h2>
+                    <p>Enter a city to see weather details here.</p>
+                </div>
+            </section>
+
+            <!-- NEWS SECTION -->
+            <section>
+                <div class="card" id="newsCard">
+                    <h2>Latest News</h2>
+                    <ul class="news-list" id="newsList">
+                        <li>No news loaded yet.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <script src="config.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

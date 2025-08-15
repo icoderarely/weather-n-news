@@ -1,0 +1,223 @@
+/* ==== THEME VARIABLES ==== */
+:root {
+    --font-family: 'Poppins', sans-serif;
+    --transition-speed: 0.3s;
+
+    /* Light mode colors */
+    --color-bg-light: #f5f7fa;
+    --color-text-light: #1a1a1a;
+    --color-card-light: #ffffff;
+    --color-accent-light: #3a86ff;
+
+    /* Dark mode colors */
+    --color-bg-dark: #1c1f26;
+    --color-text-dark: #f0f0f0;
+    --color-card-dark: #2a2f3a;
+    --color-accent-dark: #4cc9f0;
+}
+
+/* Default light theme */
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Dark theme modifier */
+body.dark {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+}
+
+body.dark .card {
+    background-color: var(--color-card-dark);
+}
+
+body.dark .toggle-switch {
+    background-color: var(--color-accent-dark);
+}
+
+/* ==== HEADER ==== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+/* ==== TOGGLE SWITCH ==== */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toggle-switch {
+    width: 50px;
+    height: 26px;
+    background-color: var(--color-accent-light);
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+.toggle-knob {
+    width: 22px;
+    height: 22px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left var(--transition-speed);
+}
+
+body.dark .toggle-knob {
+    left: 26px;
+}
+
+/* ==== MAIN CONTENT ==== */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==== SEARCH BAR ==== */
+.search-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.search-bar button {
+    background-color: var(--color-accent-light);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color var(--transition-speed);
+}
+
+body.dark .search-bar button {
+    background-color: var(--color-accent-dark);
+}
+
+/* ==== CARDS ==== */
+.card {
+    background-color: var(--color-card-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: background-color var(--transition-speed);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+/* ==== NEWS LIST ==== */
+.news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.news-list li {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.news-list a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 500;
+}
+
+/* Weather resulte  */
+.weather-city {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.weather-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.weather-icon {
+    width: 50px;
+    height: 50px;
+}
+
+.weather-temp {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.weather-desc {
+    font-size: 1rem;
+    color: gray;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.weather-detail-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.dark .weather-detail-item {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.detail-label {
+    font-weight: 500;
+}
+
+.detail-value {
+    font-weight: 400;
+}
